@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+  <rect width="800" height="560" fill="#ECE4D9"/>
+  <!-- Installed patio paving slabs project -->
+  <rect x="90" y="85" width="195" height="125" rx="4" fill="#7D816C"/>
+  <rect x="300" y="85" width="130" height="125" rx="4" fill="#D8C29D"/>
+  <rect x="445" y="85" width="265" height="125" rx="4" fill="#8C674E"/>
+  <rect x="90" y="225" width="130" height="125" rx="4" fill="#96999A"/>
+  <rect x="235" y="225" width="275" height="125" rx="4" fill="#D8C29D"/>
+  <rect x="525" y="225" width="185" height="125" rx="4" fill="#7D816C"/>
+  <rect x="90" y="365" width="295" height="85" rx="4" fill="#8C674E"/>
+  <rect x="400" y="365" width="310" height="85" rx="4" fill="#96999A"/>
+  <text x="400" y="510" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#524B42">Placeholder: Installed Projects — Sandstone Slab Patio (800 x 560)</text>
+</svg>

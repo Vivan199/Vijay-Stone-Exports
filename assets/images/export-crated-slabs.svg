@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540">
+  <rect width="800" height="540" rx="12" fill="#EFE8DE"/>
+  <!-- Wooden export crates holding vertical calibrated sandstone slabs -->
+  <rect x="75" y="115" width="300" height="300" rx="6" fill="#DEC9AE" stroke="#6E4427" stroke-width="4"/>
+  <rect x="98" y="140" width="30" height="250" fill="#7D816C"/>
+  <rect x="136" y="140" width="30" height="250" fill="#96999A"/>
+  <rect x="174" y="140" width="30" height="250" fill="#D8C29D"/>
+  <rect x="212" y="140" width="30" height="250" fill="#8C674E"/>
+  <rect x="250" y="140" width="30" height="250" fill="#C48470"/>
+  <rect x="288" y="140" width="30" height="250" fill="#D3B06B"/>
+  <rect x="326" y="140" width="26" height="250" fill="#DECBB7"/>
+  <!-- Crate crossbars -->
+  <rect x="75" y="210" width="300" height="20" fill="#B68B60"/>
+  <rect x="75" y="310" width="300" height="20" fill="#B68B60"/>
+  <!-- Second crate -->
+  <rect x="425" y="145" width="300" height="270" rx="6" fill="#DEC9AE" stroke="#6E4427" stroke-width="4"/>
+  <line x1="425" y1="215" x2="725" y2="215" stroke="#6E4427" stroke-width="4"/>
+  <line x1="425" y1="285" x2="725" y2="285" stroke="#6E4427" stroke-width="4"/>
+  <line x1="425" y1="355" x2="725" y2="355" stroke="#6E4427" stroke-width="4"/>
+  <line x1="525" y1="145" x2="525" y2="415" stroke="#6E4427" stroke-width="4"/>
+  <line x1="625" y1="145" x2="625" y2="415" stroke="#6E4427" stroke-width="4"/>
+  <text x="400" y="485" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#524B42">Placeholder: Fumigated Wooden Crates of Sandstone Slabs (800 x 540)</text>
+</svg>

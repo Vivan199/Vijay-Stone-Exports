@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+  <rect width="800" height="560" fill="#ECE4D9"/>
+  <rect x="105" y="110" width="590" height="320" rx="8" fill="#5D4A3A"/>
+  <rect x="135" y="140" width="530" height="260" rx="4" fill="#F6F1EA"/>
+  <rect x="160" y="170" width="150" height="205" fill="#DEC9AE" stroke="#6E4427" stroke-width="3"/>
+  <rect x="325" y="170" width="150" height="205" fill="#D5BE9F" stroke="#6E4427" stroke-width="3"/>
+  <rect x="490" y="170" width="150" height="205" fill="#DEC9AE" stroke="#6E4427" stroke-width="3"/>
+  <text x="400" y="510" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#524B42">Placeholder: Container Loading — FCL Dispatch (800 x 560)</text>
+</svg>

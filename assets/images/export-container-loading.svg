@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540">
+  <rect width="800" height="540" rx="12" fill="#ECE6DD"/>
+  <!-- 20ft Shipping Container silhouette -->
+  <rect x="90" y="105" width="520" height="305" rx="8" fill="#5D4A3A"/>
+  <rect x="115" y="130" width="470" height="255" rx="4" fill="#F4EDE3"/>
+  <!-- Crates loaded inside container -->
+  <rect x="135" y="160" width="135" height="205" rx="4" fill="#DEC9AE" stroke="#6E4427" stroke-width="3"/>
+  <rect x="285" y="160" width="135" height="205" rx="4" fill="#D4BEA3" stroke="#6E4427" stroke-width="3"/>
+  <rect x="435" y="160" width="135" height="205" rx="4" fill="#DEC9AE" stroke="#6E4427" stroke-width="3"/>
+  <line x1="135" y1="225" x2="570" y2="225" stroke="#6E4427" stroke-width="2.5"/>
+  <line x1="135" y1="295" x2="570" y2="295" stroke="#6E4427" stroke-width="2.5"/>
+  <!-- Container doors on right -->
+  <rect x="618" y="105" width="95" height="305" rx="4" fill="#6E4427"/>
+  <line x1="646" y1="125" x2="646" y2="390" stroke="#9D7554" stroke-width="4"/>
+  <line x1="686" y1="125" x2="686" y2="390" stroke="#9D7554" stroke-width="4"/>
+  <text x="400" y="485" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#524B42">Placeholder: 20ft / 40ft Container Loading (800 x 540)</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+  <rect width="800" height="560" rx="12" fill="#ECE4D8"/>
+  <!-- Processing yard & stacked slab bundles -->
+  <rect x="65" y="135" width="310" height="270" rx="6" fill="#D5C0A7" stroke="#6E4427" stroke-width="3"/>
+  <rect x="90" y="170" width="260" height="32" fill="#8C674E"/>
+  <rect x="90" y="212" width="260" height="32" fill="#96999A"/>
+  <rect x="90" y="254" width="260" height="32" fill="#D8C29D"/>
+  <rect x="90" y="296" width="260" height="32" fill="#7D816C"/>
+  <rect x="90" y="338" width="260" height="32" fill="#C48470"/>
+  <rect x="425" y="185" width="310" height="220" rx="6" fill="#DFCEB9" stroke="#6E4427" stroke-width="3"/>
+  <line x1="425" y1="240" x2="735" y2="240" stroke="#6E4427" stroke-width="2.5"/>
+  <line x1="425" y1="295" x2="735" y2="295" stroke="#6E4427" stroke-width="2.5"/>
+  <line x1="425" y1="350" x2="735" y2="350" stroke="#6E4427" stroke-width="2.5"/>
+  <line x1="528" y1="185" x2="528" y2="405" stroke="#6E4427" stroke-width="2.5"/>
+  <line x1="632" y1="185" x2="632" y2="405" stroke="#6E4427" stroke-width="2.5"/>
+  <text x="400" y="495" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#524B42">Placeholder: Sandstone Slab Processing Yard (800 x 560)</text>
+</svg>

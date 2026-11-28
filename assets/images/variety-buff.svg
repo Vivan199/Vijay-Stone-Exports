@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+  <rect width="800" height="560" fill="#F3EDE2"/>
+  <rect x="65" y="55" width="670" height="400" rx="8" fill="#D8C29D"/>
+  <path d="M65 190 Q390 165 735 205" stroke="#E4D3B5" stroke-width="28" fill="none" opacity="0.5"/>
+  <path d="M65 330 Q320 350 735 315" stroke="#C7AF88" stroke-width="22" fill="none" opacity="0.45"/>
+  <rect x="65" y="445" width="670" height="24" rx="3" fill="#B59D77"/>
+  <text x="400" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#524B42">Placeholder: Buff Sandstone Slab (800 x 560)</text>
+</svg>

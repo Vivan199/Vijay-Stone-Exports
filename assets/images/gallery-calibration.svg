@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+  <rect width="800" height="560" fill="#ECE4D9"/>
+  <!-- Calibrated uniform thickness slab stack -->
+  <rect x="120" y="120" width="560" height="46" rx="4" fill="#7D816C"/>
+  <rect x="120" y="182" width="560" height="46" rx="4" fill="#96999A"/>
+  <rect x="120" y="244" width="560" height="46" rx="4" fill="#D8C29D"/>
+  <rect x="120" y="306" width="560" height="46" rx="4" fill="#8C674E"/>
+  <rect x="120" y="368" width="560" height="46" rx="4" fill="#DECBB7"/>
+  <!-- Calibration gauge lines -->
+  <line x1="88" y1="120" x2="88" y2="166" stroke="#6E4427" stroke-width="4"/>
+  <line x1="78" y1="120" x2="98" y2="120" stroke="#6E4427" stroke-width="3"/>
+  <line x1="78" y1="166" x2="98" y2="166" stroke="#6E4427" stroke-width="3"/>
+  <text x="400" y="510" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#524B42">Placeholder: Calibration — Uniform Thickness Planing (800 x 560)</text>
+</svg>

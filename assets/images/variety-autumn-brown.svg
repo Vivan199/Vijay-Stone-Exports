@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+  <rect width="800" height="560" fill="#EFE7E0"/>
+  <rect x="65" y="55" width="670" height="400" rx="8" fill="#8C674E"/>
+  <path d="M65 185 Q350 155 735 195" stroke="#A17C62" stroke-width="26" fill="none" opacity="0.45"/>
+  <path d="M65 320 Q410 345 735 310" stroke="#75533E" stroke-width="22" fill="none" opacity="0.45"/>
+  <rect x="65" y="445" width="670" height="24" rx="3" fill="#634532"/>
+  <text x="400" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#524B42">Placeholder: Autumn Brown Sandstone Slab (800 x 560)</text>
+</svg>
