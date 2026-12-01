@@ -1,19 +1,24 @@
 /* ==========================================================================
    Vijay Stone Exports — Main JavaScript
    Handles:
-   1. Accessible mobile menu toggle (index.html & variety.html)
-   2. Loading all 11 varieties from data/varieties.json
-   3. Featured preview grid on Home + colour-family filterable grid
-   4. Variety Detail view rendering on variety.html
-   5. Pre-selecting variety in the Contact form
-   6. Formspree enquiry submission
-   7. Copyright year
+   1. Accessible mobile navigation toggle
+   2. Applying SITE_CONFIG (contact links, optional rows, Formspree endpoint)
+   3. Missing-image fallback ("Photo coming soon")
+   4. Hiding Gallery until at least 4 gallery images exist in assets/images/
+   5. Rendering FAQ section from SITE_CONFIG (hidden when answers are empty)
+   6. Rendering variety detail page (variety.html) from data/varieties.json
+   7. Pre-selecting variety in the Contact form & Formspree submission
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
   initMobileNav();
   initCopyrightYear();
-  initVarietyViews();
+  applySiteConfig();
+  initPhotoFallbacks();
+  initGalleryVisibility();
+  initFaqSection();
+  initQuoteButtons();
+  initVarietyDetailPage();
   initEnquiryForm();
 });
 
@@ -56,181 +61,187 @@ function initCopyrightYear() {
   }
 }
 
-async function initVarietyViews() {
-  const previewGrid = document.getElementById("home-preview-grid");
-  const varietiesGrid = document.getElementById("varieties-grid");
-  const detailContainer = document.getElementById("variety-detail-container");
+function getConfigValue(path) {
+  const config = window.SITE_CONFIG || {};
+  return path.split(".").reduce((obj, key) => (obj && obj[key] !== undefined ? obj[key] : ""), config);
+}
 
-  if (!previewGrid && !varietiesGrid && !detailContainer) return;
+function applySiteConfig() {
+  const config = window.SITE_CONFIG;
+  if (!config) return;
 
-  let varieties = [];
-  try {
-    const response = await fetch("data/varieties.json");
-    if (!response.ok) {
-      throw new Error("Could not load varieties.json");
+  const contact = config.contact || {};
+
+  // Update all phone links
+  if (contact.phoneDisplay && contact.phoneHref) {
+    document.querySelectorAll("[data-config-phone]").forEach((el) => {
+      el.textContent = contact.phoneDisplay;
+      el.setAttribute("href", contact.phoneHref);
+    });
+  }
+
+  // Update all email links
+  if (contact.email) {
+    document.querySelectorAll("[data-config-email]").forEach((el) => {
+      el.textContent = contact.email;
+      el.setAttribute("href", `mailto:${contact.email}`);
+    });
+  }
+
+  // Update all WhatsApp links
+  if (contact.whatsappNumber) {
+    const message = encodeURIComponent(
+      contact.whatsappMessage ||
+        "Hello Vijay Stone Exports, I would like a quote for calibrated Indian sandstone slabs."
+    );
+    const waUrl = `https://wa.me/${contact.whatsappNumber}?text=${message}`;
+    document.querySelectorAll("[data-config-whatsapp]").forEach((el) => {
+      el.setAttribute("href", waUrl);
+    });
+  }
+
+  // Show or hide optional rows based on whether their value is non-empty
+  document.querySelectorAll("[data-config-row]").forEach((row) => {
+    const key = row.getAttribute("data-config-row");
+    const rawValue = key ? getConfigValue(key) : "";
+    const cleanValue = typeof rawValue === "string" ? rawValue.trim() : "";
+    const target = row.querySelector("[data-config-value]");
+
+    if (cleanValue) {
+      if (target) target.textContent = cleanValue;
+      row.hidden = false;
+    } else {
+      row.hidden = true;
     }
-    varieties = await response.json();
-  } catch (error) {
-    const fallbackMessage =
-      '<p class="loading-note">Unable to load variety list right now. If you opened this file directly, please run a local server (for example: <code>python -m http.server 8000</code>).</p>';
-    if (previewGrid) previewGrid.innerHTML = fallbackMessage;
-    if (varietiesGrid) varietiesGrid.innerHTML = fallbackMessage;
-    if (detailContainer) detailContainer.innerHTML = fallbackMessage;
-    return;
-  }
+  });
 
-  // Home page: render 4 featured preview cards
-  if (previewGrid) {
-    const featured = varieties.filter((item) => item.featured).slice(0, 4);
-    renderPreviewGrid(previewGrid, featured);
-  }
-
-  // Home page: render all 11 varieties + wire filter buttons
-  if (varietiesGrid) {
-    renderVarietiesGrid(varietiesGrid, varieties, "All");
-    initFilterButtons(varietiesGrid, varieties);
-    applyQueryVarietySelection();
-  }
-
-  // Detail page (variety.html): render requested variety
-  if (detailContainer) {
-    renderDetailPage(detailContainer, varieties);
+  // Apply Formspree endpoint if set in config
+  const form = document.getElementById("enquiry-form");
+  if (form && config.formspreeEndpoint) {
+    form.setAttribute("action", config.formspreeEndpoint);
   }
 }
 
-function createSwatchesMarkup(swatches) {
-  return (swatches || [])
-    .map(
-      (hex) =>
-        `<span class="swatch-dot" style="background-color: ${escapeAttr(hex)};" aria-hidden="true"></span>`
-    )
-    .join("");
-}
+function bindImageFallback(img) {
+  const frame = img.closest(".photo-frame");
+  if (!frame) return;
 
-function renderPreviewGrid(container, items) {
-  container.innerHTML = items
-    .map(
-      (item) => `
-      <article class="preview-card">
-        <a href="variety.html?slug=${encodeURIComponent(item.slug)}">
-          <img
-            src="${escapeAttr(item.image)}"
-            alt="${escapeAttr(item.imageAlt)}"
-            width="800"
-            height="560"
-            loading="lazy"
-          >
-        </a>
-        <div class="preview-card-body">
-          <div class="swatch-row">
-            <span class="swatches" aria-label="Natural colour tones">${createSwatchesMarkup(item.swatches)}</span>
-            <span class="family-tag">${escapeHtml(item.colourFamily)}</span>
-          </div>
-          <h3>${escapeHtml(item.name)}</h3>
-          <p>${escapeHtml(item.colourDescription)}</p>
-          <a class="preview-card-link" href="variety.html?slug=${encodeURIComponent(item.slug)}">
-            View ${escapeHtml(item.name)} details &rarr;
-          </a>
-        </div>
-      </article>
-    `
-    )
-    .join("");
-}
+  const markMissing = () => frame.classList.add("is-missing");
+  const markLoaded = () => frame.classList.remove("is-missing");
 
-function renderVarietiesGrid(container, allVarieties, activeFamily) {
-  const filtered =
-    activeFamily === "All"
-      ? allVarieties
-      : allVarieties.filter((item) => item.colourFamily === activeFamily);
-
-  const countEl = document.getElementById("varieties-count");
-  if (countEl) {
-    countEl.textContent =
-      activeFamily === "All"
-        ? `Showing all ${filtered.length} calibrated Indian sandstone slab varieties.`
-        : `Showing ${filtered.length} ${filtered.length === 1 ? "variety" : "varieties"} in ${activeFamily}.`;
+  if (img.complete) {
+    if (img.naturalWidth === 0) {
+      markMissing();
+    } else {
+      markLoaded();
+    }
+  } else {
+    img.addEventListener("error", markMissing, { once: true });
+    img.addEventListener("load", markLoaded, { once: true });
   }
+}
 
-  container.innerHTML = filtered
-    .map(
-      (item) => `
-      <article class="variety-card">
-        <a class="variety-media" href="variety.html?slug=${encodeURIComponent(item.slug)}">
-          <img
-            src="${escapeAttr(item.image)}"
-            alt="${escapeAttr(item.imageAlt)}"
-            width="800"
-            height="560"
-            loading="lazy"
-          >
-        </a>
-        <div class="variety-body">
-          <div class="swatch-row">
-            <span class="swatches" aria-label="Colour swatches for ${escapeAttr(item.name)}">
-              ${createSwatchesMarkup(item.swatches)}
-            </span>
-            <span class="family-tag">${escapeHtml(item.colourFamily)}</span>
-          </div>
-          <h3>${escapeHtml(item.name)}</h3>
-          <p class="variety-desc">${escapeHtml(item.colourDescription)}</p>
-          <dl class="variety-specs">
-            <div>
-              <dt>Typical Uses</dt>
-              <dd>${escapeHtml(item.typicalUses)}</dd>
-            </div>
-            <div>
-              <dt>Available Finishes</dt>
-              <dd>${escapeHtml(item.availableFinishes)}</dd>
-            </div>
-            <div>
-              <dt>Technical Test Values</dt>
-              <dd>${escapeHtml(item.waterAbsorption)} (water absorption / strength placeholders on detail page)</dd>
-            </div>
-          </dl>
-          <div class="variety-actions">
-            <a class="btn btn-outline" href="variety.html?slug=${encodeURIComponent(item.slug)}">
-              View ${escapeHtml(item.name)} Details
-            </a>
-            <a
-              class="btn btn-primary quote-variety-btn"
-              href="#contact"
-              data-variety="${escapeAttr(item.name)}"
-            >
-              Request Quote for ${escapeHtml(item.name)}
-            </a>
-          </div>
-        </div>
-      </article>
-    `
-    )
-    .join("");
+function initPhotoFallbacks() {
+  document.querySelectorAll(".photo-frame img").forEach(bindImageFallback);
 
-  // Wire "Request Quote for [variety]" buttons to pre-select the dropdown
-  container.querySelectorAll(".quote-variety-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const varietyName = btn.getAttribute("data-variety");
-      selectVarietyInForm(varietyName);
+  window.addEventListener("load", () => {
+    document.querySelectorAll(".photo-frame img").forEach((img) => {
+      if (img.naturalWidth === 0) {
+        const frame = img.closest(".photo-frame");
+        if (frame) frame.classList.add("is-missing");
+      }
     });
   });
 }
 
-function initFilterButtons(varietiesGrid, allVarieties) {
-  const buttons = document.querySelectorAll(".filter-btn[data-filter]");
-  if (buttons.length === 0) return;
+function initGalleryVisibility() {
+  const gallerySection = document.querySelector("[data-gallery-section]");
+  if (!gallerySection) return;
 
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const chosenFamily = button.getAttribute("data-filter") || "All";
+  const items = Array.from(gallerySection.querySelectorAll("[data-gallery-item]"));
+  if (items.length === 0) return;
 
-      buttons.forEach((btn) => {
-        const isSelected = btn === button;
-        btn.classList.toggle("is-active", isSelected);
-        btn.setAttribute("aria-pressed", String(isSelected));
-      });
+  let settled = 0;
+  let loadedCount = 0;
 
-      renderVarietiesGrid(varietiesGrid, allVarieties, chosenFamily);
+  const evaluateGallery = () => {
+    if (settled < items.length) return;
+
+    const showGallery = loadedCount >= 4;
+    gallerySection.hidden = !showGallery;
+    document.querySelectorAll("[data-gallery-nav]").forEach((navItem) => {
+      navItem.hidden = !showGallery;
     });
+  };
+
+  items.forEach((card) => {
+    const img = card.querySelector("img");
+    if (!img) {
+      card.hidden = true;
+      settled += 1;
+      evaluateGallery();
+      return;
+    }
+
+    const handleResult = (ok) => {
+      settled += 1;
+      if (ok) {
+        loadedCount += 1;
+        card.hidden = false;
+      } else {
+        card.hidden = true;
+      }
+      evaluateGallery();
+    };
+
+    if (img.complete) {
+      handleResult(img.naturalWidth > 0);
+    } else {
+      img.addEventListener("load", () => handleResult(true), { once: true });
+      img.addEventListener("error", () => handleResult(false), { once: true });
+    }
+  });
+}
+
+function initFaqSection() {
+  const faqSection = document.getElementById("faq");
+  const faqList = document.getElementById("faq-list");
+  if (!faqSection || !faqList) return;
+
+  const faqs = (window.SITE_CONFIG && window.SITE_CONFIG.faqs) || [];
+  const validFaqs = faqs.filter(
+    (item) =>
+      item &&
+      typeof item.question === "string" &&
+      item.question.trim() !== "" &&
+      typeof item.answer === "string" &&
+      item.answer.trim() !== ""
+  );
+
+  if (validFaqs.length === 0) {
+    faqSection.hidden = true;
+    document.querySelectorAll("[data-faq-nav]").forEach((navItem) => {
+      navItem.hidden = true;
+    });
+    return;
+  }
+
+  faqList.innerHTML = validFaqs
+    .map(
+      (item) => `
+      <details class="faq-item">
+        <summary class="faq-question">${escapeHtml(item.question)}</summary>
+        <div class="faq-answer">
+          <p>${escapeHtml(item.answer)}</p>
+        </div>
+      </details>
+    `
+    )
+    .join("");
+
+  faqSection.hidden = false;
+  document.querySelectorAll("[data-faq-nav]").forEach((navItem) => {
+    navItem.hidden = false;
   });
 }
 
@@ -241,7 +252,13 @@ function selectVarietyInForm(varietyName) {
   }
 }
 
-function applyQueryVarietySelection() {
+function initQuoteButtons() {
+  document.querySelectorAll(".quote-variety-btn[data-variety]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectVarietyInForm(btn.getAttribute("data-variety"));
+    });
+  });
+
   const params = new URLSearchParams(window.location.search);
   const requestedVariety = params.get("variety");
   if (requestedVariety) {
@@ -249,13 +266,27 @@ function applyQueryVarietySelection() {
   }
 }
 
-function renderDetailPage(container, varieties) {
+async function initVarietyDetailPage() {
+  const detailContainer = document.getElementById("variety-detail-container");
+  if (!detailContainer) return;
+
+  let varieties = [];
+  try {
+    const response = await fetch("data/varieties.json");
+    if (!response.ok) throw new Error("Failed to load varieties.json");
+    varieties = await response.json();
+  } catch (error) {
+    detailContainer.innerHTML =
+      '<p class="loading-note">Unable to load variety details right now. Please open via a local or live web server, or return to <a href="index.html#varieties">Sandstone Varieties</a>.</p>';
+    return;
+  }
+
   const params = new URLSearchParams(window.location.search);
   const slug = params.get("slug");
   const variety = varieties.find((item) => item.slug === slug) || varieties[0];
 
   if (!variety) {
-    container.innerHTML = "<p>Variety not found.</p>";
+    detailContainer.innerHTML = "<p>Variety not found.</p>";
     return;
   }
 
@@ -266,21 +297,72 @@ function renderDetailPage(container, varieties) {
     breadcrumbEl.textContent = variety.name;
   }
 
-  container.innerHTML = `
+  const swatchesMarkup = (variety.swatches || [])
+    .map(
+      (hex) =>
+        `<span class="swatch-dot" style="background-color: ${escapeAttr(hex)};" aria-hidden="true"></span>`
+    )
+    .join("");
+
+  // Include only rows with non-empty values so no placeholder text appears
+  const specRows = [
+    ["Typical Uses", variety.typicalUses],
+    ["Available Finishes", variety.availableFinishes],
+    ["Slab Sizes", variety.standardSizes],
+    ["Calibrated Thickness", variety.calibratedThickness],
+    ["Quarry Region", variety.quarryOrigin],
+    ["Water Absorption", variety.waterAbsorption],
+    ["Compressive Strength", variety.compressiveStrength],
+    ["Bulk Density", variety.bulkDensity]
+  ]
+    .filter(([, val]) => typeof val === "string" && val.trim() !== "")
+    .map(
+      ([label, val]) => `
+        <tr>
+          <th scope="row">${escapeHtml(label)}</th>
+          <td>${escapeHtml(val)}</td>
+        </tr>
+      `
+    )
+    .join("");
+
+  detailContainer.innerHTML = `
     <div class="detail-grid">
-      <div class="detail-photo">
-        <img
-          src="${escapeAttr(variety.image)}"
-          alt="${escapeAttr(variety.imageAlt)}"
-          width="800"
-          height="560"
-        >
+      <div class="detail-photos">
+        <figure class="detail-photo-card">
+          <div class="photo-frame">
+            <img
+              src="${escapeAttr(variety.surfaceImage)}"
+              alt="${escapeAttr(variety.imageAlt)}"
+              width="800"
+              height="560"
+            >
+            <div class="photo-fallback" aria-hidden="true">
+              <span class="photo-fallback-text">Photo coming soon</span>
+            </div>
+          </div>
+          <figcaption>${escapeHtml(variety.name)} — Slab surface</figcaption>
+        </figure>
+
+        <figure class="detail-photo-card">
+          <div class="photo-frame">
+            <img
+              src="${escapeAttr(variety.stackImage)}"
+              alt="${escapeAttr(variety.stackAlt)}"
+              width="800"
+              height="560"
+            >
+            <div class="photo-fallback" aria-hidden="true">
+              <span class="photo-fallback-text">Photo coming soon</span>
+            </div>
+          </div>
+          <figcaption>${escapeHtml(variety.name)} — Calibrated slab stack</figcaption>
+        </figure>
       </div>
 
       <div class="detail-summary">
         <div class="swatch-row">
-          <span class="swatches" aria-label="Colour tones">${createSwatchesMarkup(variety.swatches)}</span>
-          <span class="family-tag">${escapeHtml(variety.colourFamily)}</span>
+          <span class="swatches" aria-label="Colour tones">${swatchesMarkup}</span>
         </div>
         <h1>${escapeHtml(variety.name)} Sandstone Slabs</h1>
         <p>${escapeHtml(variety.colourDescription)}</p>
@@ -293,52 +375,21 @@ function renderDetailPage(container, varieties) {
             Request Quote for ${escapeHtml(variety.name)}
           </a>
           <a class="btn btn-secondary" href="index.html#varieties">
-            Back to All Varieties
+            Back to All 4 Varieties
           </a>
         </div>
 
         <div class="table-wrap">
           <table class="specs-table">
             <caption class="sr-only">${escapeHtml(variety.name)} calibrated Indian sandstone slab specifications</caption>
-            <tbody>
-              <tr>
-                <th scope="row">Typical Uses</th>
-                <td>${escapeHtml(variety.typicalUses)}</td>
-              </tr>
-              <tr>
-                <th scope="row">Available Finishes</th>
-                <td>${escapeHtml(variety.availableFinishes)}</td>
-              </tr>
-              <tr>
-                <th scope="row">Slab Sizes</th>
-                <td>${escapeHtml(variety.standardSizes)}</td>
-              </tr>
-              <tr>
-                <th scope="row">Calibrated Thickness</th>
-                <td>${escapeHtml(variety.calibratedThickness)}</td>
-              </tr>
-              <tr>
-                <th scope="row">Quarry Region</th>
-                <td>${escapeHtml(variety.quarryOrigin)}</td>
-              </tr>
-              <tr>
-                <th scope="row">Water Absorption</th>
-                <td>${escapeHtml(variety.waterAbsorption)}</td>
-              </tr>
-              <tr>
-                <th scope="row">Compressive Strength</th>
-                <td>${escapeHtml(variety.compressiveStrength)}</td>
-              </tr>
-              <tr>
-                <th scope="row">Bulk Density</th>
-                <td>${escapeHtml(variety.bulkDensity)}</td>
-              </tr>
-            </tbody>
+            <tbody>${specRows}</tbody>
           </table>
         </div>
       </div>
     </div>
   `;
+
+  detailContainer.querySelectorAll(".photo-frame img").forEach(bindImageFallback);
 
   const pillsContainer = document.getElementById("other-varieties-links");
   if (pillsContainer) {
@@ -370,11 +421,11 @@ function initEnquiryForm() {
     event.preventDefault();
 
     const actionUrl = form.getAttribute("action") || "";
+    const email = getConfigValue("contact.email") || "info@vijaystoneexports.com";
     formStatus.className = "form-status";
 
-    if (actionUrl.includes("YOUR_FORM_ID")) {
-      formStatus.textContent =
-        "Form setup is nearly ready: replace YOUR_FORM_ID in index.html with your Formspree form ID, or contact us directly at info@vijaystoneexports.com or WhatsApp.";
+    if (!actionUrl || actionUrl.includes("YOUR_FORM_ID")) {
+      formStatus.textContent = `Formspree endpoint is not set yet. Paste your Formspree URL in js/site-config.js (formspreeEndpoint), or contact us at ${email}.`;
       formStatus.classList.add("is-error");
       return;
     }
@@ -387,25 +438,24 @@ function initEnquiryForm() {
       const response = await fetch(actionUrl, {
         method: "POST",
         body: new FormData(form),
-        headers: { Accept: "application/json" },
+        headers: { Accept: "application/json" }
       });
 
       if (response.ok) {
         form.reset();
         formStatus.textContent =
-          "Thank you. Your slab enquiry has been sent. Our export team will reply shortly.";
+          "Thank you! Your enquiry has been sent. Our export team will reply shortly.";
         formStatus.classList.add("is-success");
       } else {
         const data = await response.json().catch(() => null);
         formStatus.textContent =
           data && data.errors
             ? data.errors.map((err) => err.message).join(", ")
-            : "Could not submit right now. Please email info@vijaystoneexports.com or message us on WhatsApp.";
+            : `Could not submit right now. Please email ${email} or message us on WhatsApp.`;
         formStatus.classList.add("is-error");
       }
     } catch (error) {
-      formStatus.textContent =
-        "Network error. Please check your internet connection or email info@vijaystoneexports.com.";
+      formStatus.textContent = `Network error. Please check your connection or email ${email}.`;
       formStatus.classList.add("is-error");
     } finally {
       submitBtn.disabled = false;

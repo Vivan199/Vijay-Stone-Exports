@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
-  <rect width="800" height="560" fill="#F6F1E2"/>
-  <rect x="65" y="55" width="670" height="400" rx="8" fill="#DFC36E"/>
-  <path d="M65 190 Q360 170 735 195" stroke="#ECD68E" stroke-width="26" fill="none" opacity="0.55"/>
-  <path d="M65 325 Q390 340 735 315" stroke="#C9AA53" stroke-width="20" fill="none" opacity="0.45"/>
-  <rect x="65" y="445" width="670" height="24" rx="3" fill="#B4953E"/>
-  <text x="400" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#524B42">Placeholder: Lalitpur Yellow Sandstone Slab (800 x 560)</text>
-</svg>

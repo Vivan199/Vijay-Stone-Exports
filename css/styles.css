@@ -1,26 +1,32 @@
 /* ==========================================================================
    Vijay Stone Exports — Calibrated Indian Sandstone Slabs
-   Warm natural palette, generous white space, big photos, WCAG AA contrast
+   Palette:
+     Background:         #FAF7F2
+     Alternate sections: #EFE6D8
+     Headings/Hdr/Ftr:   #4A3426
+     Body text:          #2B2B2B
+     Buttons & links:    #9C4F1F (hover #7F3D14) with #FFFFFF button text
+     Borders:            #D9CBB8
    ========================================================================== */
 
-/* EDIT COLOURS & FONT HERE */
 :root {
-  --bg: #faf8f5;           /* Off-white sandstone background */
-  --bg-alt: #f2ece4;       /* Warm sand section tint */
-  --surface: #ffffff;      /* Crisp card surface */
-  --text: #1f1d1a;         /* Dark charcoal body text */
-  --text-muted: #524b42;   /* High-contrast warm dark secondary text */
-  --accent: #6e4427;       /* Single deep brown sandstone accent */
-  --accent-dark: #54321b;  /* Darker brown hover state */
-  --accent-soft: #efe4d7;  /* Soft sand highlight */
-  --border: #ddd2c4;       /* Subtle warm border */
-  --whatsapp: #125e3a;     /* WCAG AA green for WhatsApp actions */
+  --bg: #faf7f2;
+  --bg-alt: #efe6d8;
+  --surface: #ffffff;
+  --brand-dark: #4a3426;
+  --text: #2b2b2b;
+  --text-muted: #52453b;
+  --accent: #9c4f1f;
+  --accent-hover: #7f3d14;
+  --accent-soft: #f3e8da;
+  --border: #d9cbb8;
+  --whatsapp: #125e3a;
   --whatsapp-dark: #0d472b;
   --error: #9b1c1c;
   --success: #14532d;
   --radius: 10px;
-  --shadow-sm: 0 2px 10px rgba(31, 29, 26, 0.05);
-  --shadow-md: 0 10px 28px rgba(31, 29, 26, 0.08);
+  --shadow-sm: 0 2px 10px rgba(74, 52, 38, 0.06);
+  --shadow-md: 0 10px 28px rgba(74, 52, 38, 0.1);
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -32,7 +38,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px; /* Minimum 16px body text for readability */
+  font-size: 16px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -69,7 +75,7 @@ a {
 }
 
 a:hover {
-  color: var(--accent-dark);
+  color: var(--accent-hover);
 }
 
 :focus-visible {
@@ -87,6 +93,10 @@ a:hover {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .skip-link {
@@ -108,7 +118,7 @@ a:hover {
 
 .container {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1200px;
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
@@ -141,7 +151,7 @@ h2,
 h3 {
   margin: 0 0 0.75rem;
   line-height: 1.25;
-  color: var(--text);
+  color: var(--brand-dark);
 }
 
 h1 {
@@ -162,7 +172,7 @@ h3 {
 .section-intro {
   margin: 0;
   font-size: 1.0625rem;
-  color: var(--text-muted);
+  color: var(--text);
 }
 
 .text-link {
@@ -177,14 +187,16 @@ h3 {
   text-decoration: underline;
 }
 
-/* Buttons — large tap targets (48px min height) */
+/* ==========================================================================
+   BUTTONS (48px minimum tap target, white text on #9C4F1F)
+   ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: 48px;
-  padding: 0.75rem 1.4rem;
+  padding: 0.7rem 1.35rem;
   font-family: inherit;
   font-size: 1rem;
   font-weight: 600;
@@ -202,30 +214,31 @@ h3 {
 }
 
 .btn-primary:hover {
-  background-color: var(--accent-dark);
+  background-color: var(--accent-hover);
   color: #ffffff;
 }
 
 .btn-secondary {
   background-color: var(--surface);
-  color: var(--text);
-  border-color: var(--border);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .btn-secondary:hover {
-  background-color: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--text);
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
 }
 
 .btn-outline {
-  background-color: transparent;
+  background-color: var(--surface);
   color: var(--accent);
   border-color: var(--accent);
 }
 
 .btn-outline:hover {
-  background-color: var(--accent);
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
   color: #ffffff;
 }
 
@@ -242,15 +255,86 @@ h3 {
 }
 
 /* ==========================================================================
-   STICKY HEADER & NAVIGATION
+   MISSING IMAGE FALLBACK FRAME ("Photo coming soon")
+   ========================================================================== */
+.photo-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 10 / 7;
+  background-color: var(--bg-alt);
+  overflow: hidden;
+}
+
+.photo-frame-hero {
+  aspect-ratio: 45 / 32;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+.photo-frame-about {
+  aspect-ratio: 10 / 7;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.photo-frame-export {
+  aspect-ratio: 40 / 27;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-fallback {
+  display: none;
+  width: 100%;
+  height: 100%;
+  padding: 1.25rem;
+  background-color: var(--bg-alt);
+  color: var(--brand-dark);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.photo-fallback-text {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--brand-dark);
+  border: 1px dashed var(--border);
+  background-color: var(--bg);
+  border-radius: 6px;
+}
+
+.photo-frame.is-missing img {
+  display: none;
+}
+
+.photo-frame.is-missing .photo-fallback {
+  display: flex;
+}
+
+/* ==========================================================================
+   STICKY HEADER (#4A3426 dark brown bar with high-contrast #FAF7F2 text)
    ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(250, 248, 245, 0.97);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
+  background-color: var(--brand-dark);
+  color: var(--bg);
+  border-bottom: 1px solid #38261b;
+}
+
+.site-header :focus-visible {
+  outline-color: var(--bg);
 }
 
 .header-inner {
@@ -266,20 +350,26 @@ h3 {
   align-items: center;
   gap: 0.75rem;
   text-decoration: none;
-  color: var(--text);
+  color: #ffffff;
   flex-shrink: 0;
 }
 
 .brand:hover {
-  color: var(--text);
+  color: #ffffff;
 }
 
 .brand-mark {
-  width: 34px;
-  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
   border-radius: 6px;
-  background: linear-gradient(135deg, var(--accent) 0%, #9b6c48 100%);
-  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.14);
+  background-color: var(--accent);
+  border: 1px solid rgba(250, 247, 242, 0.3);
+  color: #ffffff;
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 
 .brand-text {
@@ -291,12 +381,12 @@ h3 {
 .brand-name {
   font-size: 1.0625rem;
   font-weight: 700;
-  color: var(--text);
+  color: #ffffff;
 }
 
 .brand-unit {
   font-size: 0.8125rem;
-  color: var(--text-muted);
+  color: var(--bg-alt);
 }
 
 .nav-toggle {
@@ -308,9 +398,9 @@ h3 {
   min-width: 48px;
   min-height: 48px;
   padding: 0.45rem 0.75rem;
-  background-color: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
+  background-color: #3a271c;
+  color: #ffffff;
+  border: 1px solid rgba(250, 247, 242, 0.3);
   border-radius: 8px;
   cursor: pointer;
 }
@@ -319,7 +409,7 @@ h3 {
   display: block;
   width: 22px;
   height: 2px;
-  background-color: var(--text);
+  background-color: #ffffff;
 }
 
 .nav-toggle-text {
@@ -334,8 +424,8 @@ h3 {
   top: 100%;
   left: 0;
   right: 0;
-  background-color: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background-color: var(--brand-dark);
+  border-bottom: 1px solid #38261b;
   box-shadow: var(--shadow-md);
   padding: 1rem 1.25rem 1.5rem;
 }
@@ -357,32 +447,33 @@ h3 {
   display: flex;
   align-items: center;
   min-height: 48px;
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem 0.8rem;
   font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
-  color: var(--text);
+  color: var(--bg);
   border-radius: 8px;
   white-space: nowrap;
 }
 
 .nav-link:hover {
-  background-color: var(--accent-soft);
-  color: var(--text);
+  background-color: #5d4332;
+  color: #ffffff;
 }
 
 .nav-cta {
   background-color: var(--accent);
   color: #ffffff;
+  border: 1px solid rgba(250, 247, 242, 0.25);
 }
 
 .nav-cta:hover {
-  background-color: var(--accent-dark);
+  background-color: var(--accent-hover);
   color: #ffffff;
 }
 
 /* ==========================================================================
-   1. HERO, TRUST STRIP, FEATURED PREVIEW, CLOSING CTA
+   1. HERO, TRUST STRIP, CLOSING CTA
    ========================================================================== */
 .hero {
   padding-top: 2.5rem;
@@ -397,7 +488,7 @@ h3 {
 .hero-lead {
   margin: 0 0 1.75rem;
   font-size: 1.125rem;
-  color: var(--text-muted);
+  color: var(--text);
   max-width: 56ch;
 }
 
@@ -405,13 +496,6 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   gap: 0.875rem;
-}
-
-.hero-media img {
-  width: 100%;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-md);
 }
 
 /* 4 Trust Points Strip */
@@ -439,76 +523,10 @@ h3 {
 .trust-item p {
   margin: 0;
   font-size: 0.9375rem;
-  color: var(--text-muted);
+  color: var(--text);
 }
 
-/* Featured Varieties Preview */
-.home-preview {
-  margin-top: 3.5rem;
-}
-
-.preview-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.preview-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-}
-
-.preview-card {
-  display: flex;
-  flex-direction: column;
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-.preview-card img {
-  width: 100%;
-  aspect-ratio: 10 / 7;
-  object-fit: cover;
-  border-bottom: 1px solid var(--border);
-}
-
-.preview-card-body {
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  flex: 1;
-}
-
-.preview-card-body h3 {
-  margin: 0;
-}
-
-.preview-card-body p {
-  margin: 0;
-  font-size: 0.9375rem;
-  color: var(--text-muted);
-}
-
-.preview-card-link {
-  margin-top: auto;
-  padding-top: 0.5rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.preview-card-link:hover {
-  text-decoration: underline;
-}
-
-/* Home Closing Call-to-Action Banner */
+/* Closing Call-to-Action Banner */
 .home-cta-banner {
   margin-top: 3rem;
   padding: 2rem;
@@ -529,55 +547,16 @@ h3 {
 
 .home-cta-banner p {
   margin: 0;
-  color: var(--text-muted);
+  color: var(--text);
 }
 
 /* ==========================================================================
-   2. SANDSTONE VARIETIES SECTION (11 Cards + Swatches + Filter Bar)
+   2. SANDSTONE VARIETIES (2x2 on mobile, 4-in-a-row on desktop)
    ========================================================================== */
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.625rem;
-  margin-bottom: 1rem;
-}
-
-.filter-btn {
-  min-height: 44px;
-  padding: 0.55rem 1.1rem;
-  font-family: inherit;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--text);
-  background-color: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.filter-btn:hover {
-  border-color: var(--accent);
-  background-color: var(--accent-soft);
-}
-
-.filter-btn.is-active {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-}
-
-.results-count {
-  margin: 0 0 1.5rem;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--text-muted);
-}
-
 .varieties-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.75rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.875rem;
 }
 
 .variety-card {
@@ -591,14 +570,6 @@ h3 {
 }
 
 .variety-media {
-  position: relative;
-  display: block;
-}
-
-.variety-media img {
-  width: 100%;
-  aspect-ratio: 10 / 7;
-  object-fit: cover;
   border-bottom: 1px solid var(--border);
 }
 
@@ -606,15 +577,15 @@ h3 {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 1.5rem;
+  padding: 0.95rem;
 }
 
 .swatch-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
 }
 
 .swatches {
@@ -627,52 +598,45 @@ h3 {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 1px solid rgba(31, 29, 26, 0.22);
+  border: 1px solid rgba(43, 43, 43, 0.25);
   display: inline-block;
 }
 
-.family-tag {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--accent);
-  background-color: var(--accent-soft);
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-}
-
 .variety-desc {
-  margin: 0 0 1rem;
-  color: var(--text-muted);
+  margin: 0 0 0.85rem;
+  font-size: 0.9375rem;
+  color: var(--text);
 }
 
 .variety-specs {
-  margin: 0 0 1.35rem;
-  padding-top: 0.9rem;
+  margin: 0 0 1rem;
+  padding-top: 0.75rem;
   border-top: 1px solid var(--border);
   display: grid;
-  gap: 0.65rem;
-  font-size: 0.9375rem;
+  gap: 0.55rem;
+  font-size: 0.875rem;
 }
 
 .variety-specs dt {
   font-weight: 700;
-  color: var(--text);
+  color: var(--brand-dark);
 }
 
 .variety-specs dd {
   margin: 0.1rem 0 0;
-  color: var(--text-muted);
+  color: var(--text);
 }
 
 .variety-actions {
   margin-top: auto;
   display: grid;
-  gap: 0.65rem;
+  gap: 0.55rem;
 }
 
-.loading-note,
-.noscript-note {
-  color: var(--text-muted);
+.variety-actions .btn {
+  padding: 0.6rem 0.75rem;
+  font-size: 0.9375rem;
+  width: 100%;
 }
 
 /* ==========================================================================
@@ -705,17 +669,17 @@ h3 {
   font-size: 0.875rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--accent);
+  color: var(--brand-dark);
 }
 
 .specs-table tbody th {
   width: 34%;
   font-weight: 700;
-  color: var(--text);
+  color: var(--brand-dark);
 }
 
 .specs-table tbody td {
-  color: var(--text-muted);
+  color: var(--text);
 }
 
 .specs-table tbody tr:last-child th,
@@ -732,16 +696,9 @@ h3 {
   align-items: center;
 }
 
-.about-media img {
-  width: 100%;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-}
-
 .about-content p {
   margin: 0 0 1rem;
-  color: var(--text-muted);
+  color: var(--text);
 }
 
 .about-facts {
@@ -764,7 +721,7 @@ h3 {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--accent);
+  color: var(--brand-dark);
 }
 
 .fact-item dd {
@@ -805,7 +762,7 @@ h3 {
 
 .process-step p {
   margin: 0;
-  color: var(--text-muted);
+  color: var(--text);
 }
 
 .export-photos {
@@ -824,15 +781,10 @@ h3 {
   box-shadow: var(--shadow-sm);
 }
 
-.export-photo-card img {
-  width: 100%;
-  aspect-ratio: 40 / 27;
-  object-fit: cover;
-}
-
 .export-photo-card figcaption {
   padding: 0.9rem 1.15rem;
   font-weight: 600;
+  color: var(--brand-dark);
   border-top: 1px solid var(--border);
 }
 
@@ -863,11 +815,66 @@ h3 {
 .gallery-card figcaption {
   padding: 0.875rem 1.15rem;
   font-weight: 600;
+  color: var(--brand-dark);
   border-top: 1px solid var(--border);
 }
 
 /* ==========================================================================
-   7. CONTACT SECTION & FORM
+   7. FAQ SECTION (Hidden automatically if answers are empty)
+   ========================================================================== */
+.faq-list {
+  display: grid;
+  gap: 1rem;
+  max-width: 820px;
+}
+
+.faq-item {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-question {
+  padding: 1.1rem 1.35rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question::after {
+  content: "+";
+  font-size: 1.25rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.faq-item[open] .faq-question::after {
+  content: "−";
+}
+
+.faq-answer {
+  padding: 0 1.35rem 1.2rem;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+
+.faq-answer p {
+  margin: 0.9rem 0 0;
+}
+
+/* ==========================================================================
+   8. CONTACT SECTION & FORM
    ========================================================================== */
 .contact-grid {
   display: grid;
@@ -907,7 +914,7 @@ h3 {
 label {
   font-weight: 600;
   font-size: 0.9375rem;
-  color: var(--text);
+  color: var(--brand-dark);
 }
 
 .required {
@@ -926,7 +933,7 @@ textarea {
   font-size: 1rem;
   color: var(--text);
   background-color: #ffffff;
-  border: 1.5px solid #b5a795;
+  border: 1.5px solid #bfa98e;
   border-radius: 8px;
 }
 
@@ -952,7 +959,7 @@ textarea:focus {
 }
 
 .form-status.is-success {
-  padding: 0.875rem 1rem;
+  padding: 0.95rem 1.1rem;
   color: var(--success);
   background-color: #dcfce7;
   border: 1px solid #86efac;
@@ -960,7 +967,7 @@ textarea:focus {
 }
 
 .form-status.is-error {
-  padding: 0.875rem 1rem;
+  padding: 0.95rem 1.1rem;
   color: var(--error);
   background-color: #fee2e2;
   border: 1px solid #fca5a5;
@@ -969,7 +976,7 @@ textarea:focus {
 
 .contact-sub {
   margin: 0 0 1.25rem;
-  color: var(--text-muted);
+  color: var(--text);
 }
 
 .contact-list {
@@ -983,7 +990,7 @@ textarea:focus {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--accent);
+  color: var(--brand-dark);
 }
 
 .contact-list dd {
@@ -1019,16 +1026,31 @@ textarea:focus {
   align-items: start;
 }
 
-.detail-photo img {
-  width: 100%;
-  border-radius: var(--radius);
+.detail-photos {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.detail-photo-card {
+  margin: 0;
+  background-color: var(--surface);
   border: 1px solid var(--border);
-  box-shadow: var(--shadow-md);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-photo-card figcaption {
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--brand-dark);
+  border-top: 1px solid var(--border);
 }
 
 .detail-summary p {
   margin: 0 0 1.25rem;
-  color: var(--text-muted);
+  color: var(--text);
 }
 
 .detail-actions {
@@ -1042,6 +1064,15 @@ textarea:focus {
   margin-top: 4rem;
   padding-top: 2.5rem;
   border-top: 1px solid var(--border);
+}
+
+.preview-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .variety-pills {
@@ -1061,13 +1092,13 @@ textarea:focus {
   border-radius: 999px;
   text-decoration: none;
   font-weight: 600;
-  color: var(--text);
+  color: var(--brand-dark);
 }
 
 .variety-pill:hover {
   border-color: var(--accent);
   background-color: var(--accent-soft);
-  color: var(--text);
+  color: var(--brand-dark);
 }
 
 .variety-pill.is-current {
@@ -1077,31 +1108,31 @@ textarea:focus {
 }
 
 /* ==========================================================================
-   8. FOOTER
+   9. FOOTER (#4A3426 dark brown)
    ========================================================================== */
 .site-footer {
-  background-color: #24201c;
-  color: #f3ede5;
+  background-color: var(--brand-dark);
+  color: var(--bg);
   padding: 3.5rem 0 2rem;
 }
 
 .site-footer a {
-  color: #e8d8c5;
-}
-
-.site-footer a:hover {
   color: #ffffff;
 }
 
+.site-footer a:hover {
+  color: var(--bg-alt);
+}
+
 .site-footer :focus-visible {
-  outline-color: #f3ede5;
+  outline-color: var(--bg);
 }
 
 .footer-grid {
   display: grid;
   gap: 2rem;
   padding-bottom: 2.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid rgba(250, 247, 242, 0.2);
 }
 
 .footer-title {
@@ -1114,7 +1145,7 @@ textarea:focus {
 .footer-muted,
 .footer-iec {
   margin: 0.25rem 0;
-  color: #d6cbc0;
+  color: var(--bg-alt);
 }
 
 .footer-heading {
@@ -1140,13 +1171,13 @@ textarea:focus {
 
 .footer-contact p {
   margin: 0 0 0.45rem;
-  color: #d6cbc0;
+  color: var(--bg-alt);
 }
 
 .footer-bottom {
   padding-top: 1.5rem;
   font-size: 0.9375rem;
-  color: #d6cbc0;
+  color: var(--bg-alt);
 }
 
 .footer-bottom p {
@@ -1188,9 +1219,15 @@ textarea:focus {
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (min-width: 640px) {
+  .varieties-grid {
+    gap: 1.5rem;
+  }
+
+  .variety-body {
+    padding: 1.25rem;
+  }
+
   .trust-strip,
-  .preview-grid,
-  .varieties-grid,
   .about-facts,
   .process-grid,
   .export-photos,
@@ -1249,13 +1286,13 @@ textarea:focus {
     gap: 3rem;
   }
 
+  /* 4 cards in one clean row on desktop */
   .trust-strip,
-  .preview-grid,
+  .varieties-grid,
   .process-grid {
     grid-template-columns: repeat(4, 1fr);
   }
 
-  .varieties-grid,
   .gallery-grid {
     grid-template-columns: repeat(3, 1fr);
   }

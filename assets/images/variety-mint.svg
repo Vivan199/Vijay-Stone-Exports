@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
-  <rect width="800" height="560" fill="#EFF1EC"/>
-  <rect x="65" y="55" width="670" height="400" rx="8" fill="#C8CEBE"/>
-  <path d="M65 180 Q360 160 735 190" stroke="#DCE0D2" stroke-width="26" fill="none" opacity="0.55"/>
-  <path d="M65 335 Q390 315 735 340" stroke="#B4BCAA" stroke-width="20" fill="none" opacity="0.45"/>
-  <rect x="65" y="445" width="670" height="24" rx="3" fill="#A0A896"/>
-  <text x="400" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#4A5043">Placeholder: Mint Sandstone Slab (800 x 560)</text>
-</svg>

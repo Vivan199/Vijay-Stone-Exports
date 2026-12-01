@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
-  <rect width="800" height="560" fill="#ECE4D9"/>
-  <rect x="110" y="100" width="580" height="330" rx="8" fill="#D5C0A7"/>
-  <line x1="205" y1="100" x2="205" y2="430" stroke="#6E4427" stroke-width="4"/>
-  <line x1="335" y1="100" x2="335" y2="430" stroke="#6E4427" stroke-width="4"/>
-  <line x1="465" y1="100" x2="465" y2="430" stroke="#6E4427" stroke-width="4"/>
-  <line x1="595" y1="100" x2="595" y2="430" stroke="#6E4427" stroke-width="4"/>
-  <text x="400" y="510" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#524B42">Placeholder: Cutting — Gang-Saw &amp; Edge Trimming (800 x 560)</text>
-</svg>

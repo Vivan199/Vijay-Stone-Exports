@@ -1,5 +1,5 @@
+# Note: Meta robots in index.html and variety.html is currently set to noindex, nofollow.
 User-agent: *
 Allow: /
 
 Sitemap: https://vijaystoneexports.com/sitemap.xml
-

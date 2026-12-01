@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
-  <rect width="800" height="560" fill="#ECE4D9"/>
-  <rect x="55" y="210" width="690" height="70" fill="#D8C29D"/>
-  <rect x="55" y="280" width="690" height="80" fill="#B59371"/>
-  <rect x="55" y="360" width="690" height="90" fill="#8C674E"/>
-  <circle cx="640" cy="115" r="42" fill="#E4D3B5"/>
-  <text x="400" y="510" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#524B42">Placeholder: Quarry — Sandstone Extraction (800 x 560)</text>
-</svg>
