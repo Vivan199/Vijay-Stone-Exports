@@ -2,7 +2,11 @@
   {
     "slug": "grey",
     "name": "Grey",
-    "swatches": ["#8E9294", "#767A7D", "#A8ACAC"],
+    "swatches": [
+      "#8E9294",
+      "#767A7D",
+      "#A8ACAC"
+    ],
     "surfaceImage": "assets/images/grey-surface.jpg",
     "stackImage": "assets/images/grey-stack.jpg",
     "imageAlt": "Grey calibrated Indian sandstone slabs surface finish",
@@ -20,7 +24,11 @@
   {
     "slug": "brown",
     "name": "Brown",
-    "swatches": ["#8A644B", "#704F3A", "#A27C62"],
+    "swatches": [
+      "#8A644B",
+      "#704F3A",
+      "#A27C62"
+    ],
     "surfaceImage": "assets/images/brown-surface.jpg",
     "stackImage": "assets/images/brown-stack.jpg",
     "imageAlt": "Brown calibrated Indian sandstone slabs surface finish",
@@ -38,7 +46,11 @@
   {
     "slug": "buff",
     "name": "Buff",
-    "swatches": ["#D8C29D", "#C4AC84", "#E5D4B7"],
+    "swatches": [
+      "#D8C29D",
+      "#C4AC84",
+      "#E5D4B7"
+    ],
     "surfaceImage": "assets/images/buff-surface.jpg",
     "stackImage": "assets/images/buff-stack.jpg",
     "imageAlt": "Buff calibrated Indian sandstone slabs surface finish",
@@ -56,7 +68,11 @@
   {
     "slug": "green",
     "name": "Green",
-    "swatches": ["#7C806B", "#6A6D5A", "#92937E"],
+    "swatches": [
+      "#7C806B",
+      "#6A6D5A",
+      "#92937E"
+    ],
     "surfaceImage": "assets/images/green-surface.jpg",
     "stackImage": "assets/images/green-stack.jpg",
     "imageAlt": "Green calibrated Indian sandstone slabs surface finish",
