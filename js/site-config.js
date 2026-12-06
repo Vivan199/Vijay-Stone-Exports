@@ -1,11 +1,11 @@
 /* ==========================================================================
    Vijay Stone Exports — Central Site Configuration
-   Edit contact details, company info, Formspree URL, and FAQ answers here.
-   Any optional row left empty ("") is automatically hidden on the website.
+   Edit contact details, company info, slab tolerances, Formspree URL, and
+   FAQ answers here. Any optional row left empty ("") is automatically hidden.
    ========================================================================== */
 
 window.SITE_CONFIG = {
-  // 1. CONTACT DETAILS (used in Contact section, Footer, and WhatsApp button)
+  // 1. CONTACT DETAILS (used across Contact Us, Footer, and WhatsApp button)
   contact: {
     phoneDisplay: "+91 89059 42649",
     phoneHref: "tel:+918905942649",
@@ -13,31 +13,33 @@ window.SITE_CONFIG = {
     whatsappMessage:
       "Hello Vijay Stone Exports, I would like a quote for calibrated Indian sandstone slabs.",
     email: "info@vijaystoneexports.com",
-    // Leave "" to hide the Address row until you are ready to add it
-    address: ""
+    location: "Kota, Rajasthan, India",
+    // Leave "" to hide full street address and map link until you add them
+    address: "",
+    mapUrl: "" // Example: "https://maps.google.com/?q=Kota,Rajasthan,India"
   },
 
-  // 2. COMPANY DETAILS (rows left "" are hidden so no placeholders show)
+  // 2. COMPANY DETAILS (rows left "" are hidden on About and Footer)
   company: {
-    location: "",         // Example: "Kota, Rajasthan, India"
-    experience: "",       // Example: "10+ Years"
-    exportCountries: "",  // Example: "UK, Europe, USA, Australia, UAE"
-    iec: ""               // Example: "0123456789" (10-digit DGFT IEC code)
+    location: "Kota, Rajasthan, India",
+    experience: "", // Years in business — hidden until filled
+    iec: ""         // 10-digit DGFT IEC code — hidden until filled
   },
 
-  // 3. CALIBRATED SLABS OPTIONAL SPECS (rows left "" are hidden until filled)
+  // 3. CALIBRATED SLAB SPECS (rows left "" are hidden on Products & Product pages)
   calibratedSpecs: {
-    thickness: "",        // Example: "20 mm / 22 mm / 25 mm calibrated"
-    loading20ft: "",      // Example: "Approx. XXX sqm / XX crates per 20ft container"
-    loading40ft: ""       // Example: "Approx. XXX sqm / XX crates per 40ft container"
+    thickness: "",            // Example: "22 mm"
+    tolerance: "",            // Example: "±1.5 mm" (thickness tolerance)
+    dimensionalTolerance: "", // Example: "±2 mm"
+    loadingPerContainer: ""   // Example: "Approx. XXX m² per 20ft container"
   },
 
   // 4. FORMSPREE ENDPOINT
-  // Paste your Formspree URL below, e.g. "https://formspree.io/f/xabcdefg"
+  // Sign up free at https://formspree.io, create a form, and paste your URL below:
+  // Example: "https://formspree.io/f/xabcdefg"
   formspreeEndpoint: "https://formspree.io/f/YOUR_FORM_ID",
 
-  // 5. FAQ SECTION (fill in "answer" strings when ready; empty answers stay hidden)
-  // If all answers are empty, the entire FAQ section is hidden automatically.
+  // 5. FAQ SECTION ON CONTACT US (hidden automatically while all answers are "")
   faqs: [
     {
       id: "minimum-order",
@@ -46,7 +48,7 @@ window.SITE_CONFIG = {
     },
     {
       id: "lead-time",
-      question: "What is the usual production and dispatch lead time?",
+      question: "What is the lead time for calibrated sandstone slabs?",
       answer: ""
     },
     {
@@ -55,13 +57,8 @@ window.SITE_CONFIG = {
       answer: ""
     },
     {
-      id: "packing",
-      question: "How are the calibrated sandstone slabs packed for export?",
-      answer: ""
-    },
-    {
       id: "ports",
-      question: "Which Indian ports do you ship from?",
+      question: "Which Indian ports do you dispatch from?",
       answer: ""
     }
   ]
