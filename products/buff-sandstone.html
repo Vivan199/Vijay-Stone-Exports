@@ -71,9 +71,9 @@
           <div class="photo-frame detail-main-photo">
             <img
               src="../assets/images/buff-surface.jpg"
-              alt="Buff calibrated Indian natural sandstone slab surface"
-              width="800"
-              height="560"
+              alt="Buff sandstone slab, natural riven surface"
+              width="960"
+              height="1200"
               loading="eager"
               onerror="this.closest('.photo-frame').classList.add('is-missing')"
             >
@@ -82,19 +82,17 @@
             </div>
           </div>
 
-          <div class="detail-thumb-row">
+          <!-- Hidden automatically when buff-stack.jpg does not exist -->
+          <div class="detail-thumb-row" data-hide-when-missing>
             <div class="photo-frame detail-thumb-photo">
               <img
                 src="../assets/images/buff-stack.jpg"
-                alt="Stacked Buff calibrated Indian natural sandstone slabs"
+                alt="Stacked Buff calibrated sandstone slabs"
                 width="400"
                 height="280"
                 loading="lazy"
-                onerror="this.closest('.photo-frame').classList.add('is-missing')"
+                onerror="this.closest('[data-hide-when-missing]').hidden = true"
               >
-              <div class="photo-fallback" aria-hidden="true">
-                <span class="photo-fallback-text">Photo coming soon</span>
-              </div>
             </div>
           </div>
         </div>
@@ -162,17 +160,17 @@
       <section class="other-varieties" aria-labelledby="other-varieties-heading">
         <h2 id="other-varieties-heading">Other varieties</h2>
         <div class="variety-pills">
-          <a class="variety-pill" href="grey-sandstone.html">
+          <a class="variety-pill" href="kandla-grey-sandstone.html">
             <span class="swatch-dot" style="background-color: #8E9294;" aria-hidden="true"></span>
-            <span>Grey Sandstone</span>
+            <span>Kandla Grey Sandstone</span>
           </a>
-          <a class="variety-pill" href="brown-sandstone.html">
-            <span class="swatch-dot" style="background-color: #8A644B;" aria-hidden="true"></span>
-            <span>Brown Sandstone</span>
-          </a>
-          <a class="variety-pill" href="green-sandstone.html">
+          <a class="variety-pill" href="raj-green-sandstone.html">
             <span class="swatch-dot" style="background-color: #7C806B;" aria-hidden="true"></span>
-            <span>Green Sandstone</span>
+            <span>Raj Green Sandstone</span>
+          </a>
+          <a class="variety-pill" href="autumn-brown-sandstone.html">
+            <span class="swatch-dot" style="background-color: #8A644B;" aria-hidden="true"></span>
+            <span>Autumn Brown Sandstone</span>
           </a>
         </div>
       </section>

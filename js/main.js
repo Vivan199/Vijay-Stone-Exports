@@ -151,6 +151,25 @@ function applySiteConfig() {
 
 function initPhotoFallbacks() {
   document.querySelectorAll(".photo-frame img").forEach((img) => {
+    const hideContainer = img.closest("[data-hide-when-missing]");
+    if (hideContainer) {
+      const hideIfMissing = () => {
+        hideContainer.hidden = true;
+      };
+      const showIfLoaded = () => {
+        hideContainer.hidden = false;
+      };
+
+      if (img.complete) {
+        if (img.naturalWidth === 0) hideIfMissing();
+        else showIfLoaded();
+      } else {
+        img.addEventListener("error", hideIfMissing, { once: true });
+        img.addEventListener("load", showIfLoaded, { once: true });
+      }
+      return;
+    }
+
     const frame = img.closest(".photo-frame");
     if (!frame) return;
 
@@ -169,6 +188,11 @@ function initPhotoFallbacks() {
   window.addEventListener("load", () => {
     document.querySelectorAll(".photo-frame img").forEach((img) => {
       if (img.naturalWidth === 0) {
+        const hideContainer = img.closest("[data-hide-when-missing]");
+        if (hideContainer) {
+          hideContainer.hidden = true;
+          return;
+        }
         const frame = img.closest(".photo-frame");
         if (frame) frame.classList.add("is-missing");
       }
