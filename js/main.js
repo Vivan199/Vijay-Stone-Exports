@@ -1,24 +1,24 @@
 /* ==========================================================================
    Vijay Stone Exports — Multi-Page JavaScript
    Handles:
-   1. Accessible mobile menu toggle
-   2. Applying SITE_CONFIG (phone, WhatsApp, email, optional rows, map link, Formspree)
-   3. Missing-image fallback ("Photo coming soon")
-   4. Hiding Gallery until at least 4 gallery images exist
+   1. Accessible mobile menu toggle & sticky header scroll shadow
+   2. Applying SITE_CONFIG (phone, WhatsApp, email, address, MOQ, map, Formspree)
+   3. Home Hero Slider (autoplay from config, crossfade, arrows, dots, pause/play, swipe, keys)
+   4. Hiding missing non-hero image slots cleanly (no broken icons or placeholder text)
    5. Showing "Download Product Catalogue (PDF)" only if /assets/catalogue.pdf exists
-   6. Rendering FAQ section from SITE_CONFIG on Contact Us (hidden if empty)
-   7. Pre-selecting product in Contact form from ?product= query parameter
-   8. Formspree enquiry submission
+   6. Subtle fade-in on scroll
+   7. Pre-selecting product from ?product= query parameter & Formspree submission
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
   initMobileNav();
+  initHeaderScroll();
   initCopyrightYear();
   applySiteConfig();
-  initPhotoFallbacks();
-  initGalleryVisibility();
+  initHeroSlider();
+  initMissingImageHiding();
   initCatalogueButton();
-  initFaqSection();
+  initScrollReveal();
   applyQueryProductSelection();
   initEnquiryForm();
 });
@@ -53,6 +53,18 @@ function initMobileNav() {
       navToggle.focus();
     }
   });
+}
+
+function initHeaderScroll() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+
+  const onScroll = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 8);
+  };
+
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 }
 
 function initCopyrightYear() {
@@ -98,7 +110,7 @@ function applySiteConfig() {
     });
   }
 
-  // Update plain value nodes (e.g., location)
+  // Plain config values (e.g., address, location, minimumOrder)
   document.querySelectorAll("[data-config-value]").forEach((el) => {
     const row = el.closest("[data-config-row]");
     if (row) return;
@@ -124,21 +136,19 @@ function applySiteConfig() {
     }
   });
 
-  // Map link: show ONLY if an address is provided
-  const mapRow = document.querySelector("[data-config-map-row]");
-  const mapLink = document.querySelector("[data-config-map-link]");
-  if (mapRow && mapLink) {
+  // Contact page embedded Google Map (hidden if address is empty)
+  const mapWrap = document.querySelector("[data-config-map-wrap]");
+  const mapIframe = document.querySelector("[data-config-map-iframe]");
+  if (mapWrap && mapIframe) {
     const address = typeof contact.address === "string" ? contact.address.trim() : "";
-    const customMapUrl = typeof contact.mapUrl === "string" ? contact.mapUrl.trim() : "";
-
     if (address) {
-      mapLink.setAttribute(
-        "href",
-        customMapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
+      mapIframe.setAttribute(
+        "src",
+        `https://maps.google.com/maps?q=${encodeURIComponent(address)}&output=embed`
       );
-      mapRow.hidden = false;
+      mapWrap.hidden = false;
     } else {
-      mapRow.hidden = true;
+      mapWrap.hidden = true;
     }
   }
 
@@ -149,97 +159,195 @@ function applySiteConfig() {
   }
 }
 
-function initPhotoFallbacks() {
-  document.querySelectorAll(".photo-frame img").forEach((img) => {
-    const hideContainer = img.closest("[data-hide-when-missing]");
-    if (hideContainer) {
-      const hideIfMissing = () => {
-        hideContainer.hidden = true;
-      };
-      const showIfLoaded = () => {
-        hideContainer.hidden = false;
-      };
+function initHeroSlider() {
+  const slider = document.querySelector("[data-hero-slider]");
+  if (!slider) return;
 
-      if (img.complete) {
-        if (img.naturalWidth === 0) hideIfMissing();
-        else showIfLoaded();
+  const slides = Array.from(slider.querySelectorAll(".hero-slide"));
+  const dots = Array.from(slider.querySelectorAll(".slider-dot"));
+  const prevBtn = slider.querySelector(".slider-prev");
+  const nextBtn = slider.querySelector(".slider-next");
+  const pauseBtn = slider.querySelector(".slider-pause-btn");
+  const pauseLabel = slider.querySelector("[data-pause-label]");
+
+  if (slides.length === 0) return;
+
+  // Apply heroFallbackTint from config to each slide
+  const tints = getConfigValue("slider.heroFallbackTint") || {};
+  slides.forEach((slide) => {
+    const tintKey = slide.getAttribute("data-tint-key");
+    if (tintKey && tints[tintKey]) {
+      slide.style.setProperty("--slide-tint", tints[tintKey]);
+    }
+
+    // Hide missing hero <img> cleanly so CSS stone-texture + tint fallback shows
+    const img = slide.querySelector(".hero-slide-img");
+    if (img) {
+      const hideImg = () => {
+        img.style.display = "none";
+      };
+      if (img.complete && img.naturalWidth === 0) {
+        hideImg();
       } else {
-        img.addEventListener("error", hideIfMissing, { once: true });
-        img.addEventListener("load", showIfLoaded, { once: true });
+        img.addEventListener("error", hideImg, { once: true });
       }
-      return;
-    }
-
-    const frame = img.closest(".photo-frame");
-    if (!frame) return;
-
-    const markMissing = () => frame.classList.add("is-missing");
-    const markLoaded = () => frame.classList.remove("is-missing");
-
-    if (img.complete) {
-      if (img.naturalWidth === 0) markMissing();
-      else markLoaded();
-    } else {
-      img.addEventListener("error", markMissing, { once: true });
-      img.addEventListener("load", markLoaded, { once: true });
     }
   });
 
-  window.addEventListener("load", () => {
-    document.querySelectorAll(".photo-frame img").forEach((img) => {
-      if (img.naturalWidth === 0) {
-        const hideContainer = img.closest("[data-hide-when-missing]");
-        if (hideContainer) {
-          hideContainer.hidden = true;
-          return;
-        }
-        const frame = img.closest(".photo-frame");
-        if (frame) frame.classList.add("is-missing");
-      }
+  const intervalMs = Number(getConfigValue("slider.slideIntervalMs")) || 2000;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let currentIndex = 0;
+  let timerId = null;
+  let isUserPaused = reducedMotion;
+  let isHoverOrFocusPaused = false;
+
+  const showSlide = (nextIndex) => {
+    currentIndex = (nextIndex + slides.length) % slides.length;
+    slides.forEach((slide, index) => {
+      const active = index === currentIndex;
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", String(!active));
     });
-  });
-}
-
-function initGalleryVisibility() {
-  const gallerySection = document.querySelector("[data-gallery-section]");
-  if (!gallerySection) return;
-
-  const items = Array.from(gallerySection.querySelectorAll("[data-gallery-item]"));
-  if (items.length === 0) return;
-
-  let settled = 0;
-  let loadedCount = 0;
-
-  const evaluateGallery = () => {
-    if (settled < items.length) return;
-    gallerySection.hidden = loadedCount < 4;
+    dots.forEach((dot, index) => {
+      const active = index === currentIndex;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-pressed", String(active));
+    });
   };
 
-  items.forEach((card) => {
-    const img = card.querySelector("img");
-    if (!img) {
-      card.hidden = true;
-      settled += 1;
-      evaluateGallery();
-      return;
+  const stopTimer = () => {
+    if (timerId !== null) {
+      window.clearInterval(timerId);
+      timerId = null;
     }
+  };
 
-    const handleResult = (ok) => {
-      settled += 1;
-      if (ok) {
-        loadedCount += 1;
-        card.hidden = false;
-      } else {
-        card.hidden = true;
+  const startTimer = () => {
+    stopTimer();
+    if (isUserPaused || isHoverOrFocusPaused || reducedMotion) return;
+    timerId = window.setInterval(() => {
+      showSlide(currentIndex + 1);
+    }, intervalMs);
+  };
+
+  const updatePauseButton = () => {
+    if (!pauseBtn || !pauseLabel) return;
+    pauseBtn.setAttribute("aria-pressed", String(isUserPaused));
+    pauseBtn.setAttribute("aria-label", isUserPaused ? "Play slideshow" : "Pause slideshow");
+    pauseLabel.textContent = isUserPaused ? "Play" : "Pause";
+  };
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      showSlide(currentIndex - 1);
+      startTimer();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      showSlide(currentIndex + 1);
+      startTimer();
+    });
+  }
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      showSlide(index);
+      startTimer();
+    });
+  });
+
+  if (pauseBtn) {
+    pauseBtn.addEventListener("click", () => {
+      isUserPaused = !isUserPaused;
+      updatePauseButton();
+      if (isUserPaused) stopTimer();
+      else startTimer();
+    });
+  }
+
+  // Pause on hover and keyboard focus
+  slider.addEventListener("mouseenter", () => {
+    isHoverOrFocusPaused = true;
+    stopTimer();
+  });
+
+  slider.addEventListener("mouseleave", () => {
+    isHoverOrFocusPaused = false;
+    startTimer();
+  });
+
+  slider.addEventListener("focusin", () => {
+    isHoverOrFocusPaused = true;
+    stopTimer();
+  });
+
+  slider.addEventListener("focusout", (event) => {
+    if (!slider.contains(event.relatedTarget)) {
+      isHoverOrFocusPaused = false;
+      startTimer();
+    }
+  });
+
+  // Keyboard Left / Right arrow support when focus is inside slider
+  slider.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showSlide(currentIndex - 1);
+      startTimer();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showSlide(currentIndex + 1);
+      startTimer();
+    }
+  });
+
+  // Mobile touch swipe support
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  slider.addEventListener(
+    "touchstart",
+    (event) => {
+      touchStartX = event.changedTouches[0].clientX;
+    },
+    { passive: true }
+  );
+
+  slider.addEventListener(
+    "touchend",
+    (event) => {
+      touchEndX = event.changedTouches[0].clientX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 40) {
+        if (diff > 0) showSlide(currentIndex + 1);
+        else showSlide(currentIndex - 1);
+        startTimer();
       }
-      evaluateGallery();
+    },
+    { passive: true }
+  );
+
+  showSlide(0);
+  updatePauseButton();
+  startTimer();
+}
+
+function initMissingImageHiding() {
+  document.querySelectorAll("[data-image-slot] img").forEach((img) => {
+    const slot = img.closest("[data-image-slot]");
+    if (!slot) return;
+
+    const hideSlot = () => {
+      slot.hidden = true;
     };
 
-    if (img.complete) {
-      handleResult(img.naturalWidth > 0);
+    if (img.complete && img.naturalWidth === 0) {
+      hideSlot();
     } else {
-      img.addEventListener("load", () => handleResult(true), { once: true });
-      img.addEventListener("error", () => handleResult(false), { once: true });
+      img.addEventListener("error", hideSlot, { once: true });
     }
   });
 }
@@ -266,40 +374,31 @@ async function initCatalogueButton() {
   }
 }
 
-function initFaqSection() {
-  const faqSection = document.getElementById("faq");
-  const faqList = document.getElementById("faq-list");
-  if (!faqSection || !faqList) return;
+function initScrollReveal() {
+  const elements = document.querySelectorAll(".reveal");
+  if (elements.length === 0) return;
 
-  const faqs = (window.SITE_CONFIG && window.SITE_CONFIG.faqs) || [];
-  const validFaqs = faqs.filter(
-    (item) =>
-      item &&
-      typeof item.question === "string" &&
-      item.question.trim() !== "" &&
-      typeof item.answer === "string" &&
-      item.answer.trim() !== ""
-  );
-
-  if (validFaqs.length === 0) {
-    faqSection.hidden = true;
+  if (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    typeof IntersectionObserver === "undefined"
+  ) {
+    elements.forEach((el) => el.classList.add("is-visible"));
     return;
   }
 
-  faqList.innerHTML = validFaqs
-    .map(
-      (item) => `
-      <details class="faq-item">
-        <summary class="faq-question">${escapeHtml(item.question)}</summary>
-        <div class="faq-answer">
-          <p>${escapeHtml(item.answer)}</p>
-        </div>
-      </details>
-    `
-    )
-    .join("");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
 
-  faqSection.hidden = false;
+  elements.forEach((el) => observer.observe(el));
 }
 
 function applyQueryProductSelection() {
@@ -328,7 +427,7 @@ function initEnquiryForm() {
     formStatus.className = "form-status";
 
     if (!actionUrl || actionUrl.includes("YOUR_FORM_ID")) {
-      formStatus.textContent = `Formspree endpoint is not set yet. Paste your Formspree URL in js/site-config.js (formspreeEndpoint), or contact us at ${email}.`;
+      formStatus.textContent = `Formspree endpoint is not set yet. Paste your Formspree URL in js/site-config.js (formspreeEndpoint), or email us at ${email}.`;
       formStatus.classList.add("is-error");
       return;
     }
@@ -365,13 +464,4 @@ function initEnquiryForm() {
       submitBtn.textContent = "Request a Quote";
     }
   });
-}
-
-function escapeHtml(value) {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
 }

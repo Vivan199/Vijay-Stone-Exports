@@ -1,11 +1,11 @@
 /* ==========================================================================
    Vijay Stone Exports — Central Site Configuration
-   Edit contact details, company info, slab tolerances, Formspree URL, and
-   FAQ answers here. Any optional row left empty ("") is automatically hidden.
+   Edit contact details, company info, slider timing/tints, slab specs,
+   and your Formspree URL here. Any optional row left "" is hidden.
    ========================================================================== */
 
 window.SITE_CONFIG = {
-  // 1. CONTACT DETAILS (used across Contact Us, Footer, and WhatsApp button)
+  // 1. CONTACT DETAILS (used in Top Bar, Contact Us, Map, Footer, and WhatsApp)
   contact: {
     phoneDisplay: "+91 89059 42649",
     phoneHref: "tel:+918905942649",
@@ -14,52 +14,39 @@ window.SITE_CONFIG = {
       "Hello Vijay Stone Exports, I would like a quote for calibrated Indian sandstone slabs.",
     email: "info@vijaystoneexports.com",
     location: "Kota, Rajasthan, India",
-    // Leave "" to hide full street address and map link until you add them
-    address: "",
-    mapUrl: "" // Example: "https://maps.google.com/?q=Kota,Rajasthan,India"
+    address: "G1-133, RIICO Industrial Area, Ranpur, Rajasthan 325003, India",
+    mapUrl: ""
   },
 
-  // 2. COMPANY DETAILS (rows left "" are hidden on About and Footer)
+  // 2. COMPANY DETAILS (rows left "" stay hidden)
   company: {
     location: "Kota, Rajasthan, India",
     experience: "", // Years in business — hidden until filled
     iec: ""         // 10-digit DGFT IEC code — hidden until filled
   },
 
-  // 3. CALIBRATED SLAB SPECS (rows left "" are hidden on Products & Product pages)
+  // 3. CALIBRATED SLAB SPECS (rows left "" stay hidden)
   calibratedSpecs: {
+    minimumOrder: "1 container",
     thickness: "",            // Example: "22 mm"
-    tolerance: "",            // Example: "±1.5 mm" (thickness tolerance)
+    tolerance: "",            // Example: "±1.5 mm"
     dimensionalTolerance: "", // Example: "±2 mm"
     loadingPerContainer: ""   // Example: "Approx. XXX m² per 20ft container"
   },
 
-  // 4. FORMSPREE ENDPOINT
+  // 4. HOME HERO SLIDER SETTINGS
+  slider: {
+    slideIntervalMs: 2000,
+    heroFallbackTint: {
+      kandlaGrey: "#8A8178",
+      rajGreen: "#9C8F73",
+      autumnBrown: "#A8703F",
+      buff: "#A87D70"
+    }
+  },
+
+  // 5. FORMSPREE ENDPOINT
   // Sign up free at https://formspree.io, create a form, and paste your URL below:
   // Example: "https://formspree.io/f/xabcdefg"
-  formspreeEndpoint: "https://formspree.io/f/YOUR_FORM_ID",
-
-  // 5. FAQ SECTION ON CONTACT US (hidden automatically while all answers are "")
-  faqs: [
-    {
-      id: "minimum-order",
-      question: "What is the minimum order quantity?",
-      answer: ""
-    },
-    {
-      id: "lead-time",
-      question: "What is the lead time for calibrated sandstone slabs?",
-      answer: ""
-    },
-    {
-      id: "payment-terms",
-      question: "What payment terms do you accept?",
-      answer: ""
-    },
-    {
-      id: "ports",
-      question: "Which Indian ports do you dispatch from?",
-      answer: ""
-    }
-  ]
+  formspreeEndpoint: "https://formspree.io/f/YOUR_FORM_ID"
 };

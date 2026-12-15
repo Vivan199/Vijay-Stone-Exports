@@ -14,11 +14,21 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-root="">
   <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-contacts">
+        <a data-config-phone href="tel:+918905942649">+91 89059 42649</a>
+        <a data-config-email href="mailto:info@vijaystoneexports.com">info@vijaystoneexports.com</a>
+      </div>
+      <a class="top-bar-quote" href="contact.html">Get Quote Now &rarr;</a>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -57,11 +67,12 @@
   </header>
 
   <main id="main-content">
-    <section class="section">
+    <section class="section products-section">
       <div class="container">
         <div class="section-header-row">
           <div>
             <p class="eyebrow">Indian Natural Sandstone</p>
+            <div class="section-divider" aria-hidden="true"></div>
             <h1>Products</h1>
           </div>
           <!-- Hidden automatically until /assets/catalogue.pdf exists -->
@@ -70,94 +81,80 @@
           </a>
         </div>
 
-        <!-- 4 Product Cards: photo + variety name + View Details button ONLY -->
         <div class="products-grid">
           <article class="product-card">
-            <a class="product-media photo-frame" href="products/kandla-grey-sandstone.html">
+            <a class="product-media" href="products/kandla-grey-sandstone.html" data-image-slot>
               <img
                 src="assets/images/kandla-grey-surface.jpg"
                 alt="Kandla Grey sandstone slab, natural riven surface"
                 width="960"
                 height="1200"
                 loading="eager"
-                onerror="this.closest('.photo-frame').classList.add('is-missing')"
               >
-              <span class="photo-fallback" aria-hidden="true">
-                <span class="photo-fallback-text">Photo coming soon</span>
-              </span>
             </a>
             <div class="product-card-body">
               <h2>Kandla Grey</h2>
+              <p class="product-tag">Soft grey tones &bull; Natural riven</p>
               <a class="btn btn-primary" href="products/kandla-grey-sandstone.html">View Details</a>
             </div>
           </article>
 
           <article class="product-card">
-            <a class="product-media photo-frame" href="products/raj-green-sandstone.html">
+            <a class="product-media" href="products/raj-green-sandstone.html" data-image-slot>
               <img
                 src="assets/images/raj-green-surface.jpg"
                 alt="Raj Green sandstone slab, natural riven surface"
                 width="960"
                 height="1200"
                 loading="eager"
-                onerror="this.closest('.photo-frame').classList.add('is-missing')"
               >
-              <span class="photo-fallback" aria-hidden="true">
-                <span class="photo-fallback-text">Photo coming soon</span>
-              </span>
             </a>
             <div class="product-card-body">
               <h2>Raj Green</h2>
+              <p class="product-tag">Sage &amp; olive green &bull; Natural riven</p>
               <a class="btn btn-primary" href="products/raj-green-sandstone.html">View Details</a>
             </div>
           </article>
 
           <article class="product-card">
-            <a class="product-media photo-frame" href="products/autumn-brown-sandstone.html">
+            <a class="product-media" href="products/autumn-brown-sandstone.html" data-image-slot>
               <img
                 src="assets/images/autumn-brown-surface.jpg"
                 alt="Autumn Brown sandstone slab, natural riven surface"
                 width="960"
                 height="1200"
                 loading="eager"
-                onerror="this.closest('.photo-frame').classList.add('is-missing')"
               >
-              <span class="photo-fallback" aria-hidden="true">
-                <span class="photo-fallback-text">Photo coming soon</span>
-              </span>
             </a>
             <div class="product-card-body">
               <h2>Autumn Brown</h2>
+              <p class="product-tag">Earthy brown tones &bull; Natural riven</p>
               <a class="btn btn-primary" href="products/autumn-brown-sandstone.html">View Details</a>
             </div>
           </article>
 
           <article class="product-card">
-            <a class="product-media photo-frame" href="products/buff-sandstone.html">
+            <a class="product-media" href="products/buff-sandstone.html" data-image-slot>
               <img
                 src="assets/images/buff-surface.jpg"
                 alt="Buff sandstone slab, natural riven surface"
                 width="960"
                 height="1200"
                 loading="eager"
-                onerror="this.closest('.photo-frame').classList.add('is-missing')"
               >
-              <span class="photo-fallback" aria-hidden="true">
-                <span class="photo-fallback-text">Photo coming soon</span>
-              </span>
             </a>
             <div class="product-card-body">
               <h2>Buff</h2>
+              <p class="product-tag">Warm sandy cream &bull; Natural riven</p>
               <a class="btn btn-primary" href="products/buff-sandstone.html">View Details</a>
             </div>
           </article>
         </div>
 
-        <!-- Available Sizes Strip -->
         <div class="sizes-strip" aria-labelledby="sizes-heading">
           <div class="sizes-strip-head">
             <h2 id="sizes-heading">Available Sizes (mm)</h2>
-            <p>All 4 calibrated sandstone varieties are supplied with a natural riven / split surface, natural edges, and machine thickness calibration.</p>
+            <p>All 4 calibrated sandstone varieties feature a natural riven / split surface, hand-dressed natural edges, and machine thickness calibration.</p>
           </div>
           <ul class="sizes-list">
             <li>600 &times; 900 mm</li>
@@ -169,11 +166,11 @@
       </div>
     </section>
 
-    <!-- Calibration & Container Specs (empty config rows hidden automatically) -->
-    <section class="section section-alt">
+    <section class="section section-alt reveal">
       <div class="container">
         <div class="section-header">
           <p class="eyebrow">Slab Specifications</p>
+          <div class="section-divider" aria-hidden="true"></div>
           <h2>Standard Product Summary</h2>
         </div>
 
@@ -182,40 +179,46 @@
             <caption class="sr-only">Calibrated Indian sandstone slab specifications</caption>
             <tbody>
               <tr>
+                <th scope="row">Sizes</th>
+                <td>600x900 mm, 600x600 mm, 600x290 mm, 290x290 mm</td>
+              </tr>
+              <tr>
                 <th scope="row">Surface</th>
                 <td>Natural Riven / Split</td>
               </tr>
               <tr>
                 <th scope="row">Edges</th>
-                <td>Natural Edges</td>
+                <td>Natural, hand-dressed</td>
               </tr>
               <tr>
-                <th scope="row">Processing</th>
-                <td>Machine Thickness Calibration</td>
-              </tr>
-              <tr>
-                <th scope="row">Sizes (mm)</th>
-                <td>600x900, 600x600, 600x290, 290x290</td>
+                <th scope="row">Calibration</th>
+                <td>Machine thickness calibration for uniform slab depth</td>
               </tr>
               <tr data-config-row="calibratedSpecs.thickness" hidden>
                 <th scope="row">Thickness</th>
                 <td data-config-value="calibratedSpecs.thickness"></td>
               </tr>
               <tr data-config-row="calibratedSpecs.tolerance" hidden>
-                <th scope="row">Thickness Tolerance</th>
+                <th scope="row">Thickness tolerance</th>
                 <td data-config-value="calibratedSpecs.tolerance"></td>
               </tr>
-              <tr data-config-row="calibratedSpecs.dimensionalTolerance" hidden>
-                <th scope="row">Dimensional Tolerance</th>
-                <td data-config-value="calibratedSpecs.dimensionalTolerance"></td>
-              </tr>
-              <tr data-config-row="calibratedSpecs.loadingPerContainer" hidden>
-                <th scope="row">Loading per Container</th>
-                <td data-config-value="calibratedSpecs.loadingPerContainer"></td>
+              <tr data-config-row="calibratedSpecs.minimumOrder" hidden>
+                <th scope="row">Minimum order</th>
+                <td data-config-value="calibratedSpecs.minimumOrder"></td>
               </tr>
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <section class="cta-band reveal">
+      <div class="container cta-band-inner">
+        <div>
+          <h2>Request Pricing for Your Container Order</h2>
+          <p>Select your variety, slab size, and destination port for a clear FOB or CIF quotation.</p>
+        </div>
+        <a class="btn btn-primary" href="contact.html">Request a Quote</a>
       </div>
     </section>
   </main>
@@ -244,9 +247,9 @@
 
       <div class="footer-contact">
         <h2 class="footer-heading">Contact</h2>
-        <p><a data-config-email href="mailto:info@vijaystoneexports.com">info@vijaystoneexports.com</a></p>
+        <p data-config-row="contact.address" hidden><span data-config-value="contact.address"></span></p>
         <p><a data-config-phone href="tel:+918905942649">+91 89059 42649</a></p>
-        <p>vijaystoneexports.com</p>
+        <p><a data-config-email href="mailto:info@vijaystoneexports.com">info@vijaystoneexports.com</a></p>
       </div>
     </div>
 
