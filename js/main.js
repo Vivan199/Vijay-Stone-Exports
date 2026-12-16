@@ -136,16 +136,24 @@ function applySiteConfig() {
     }
   });
 
-  // Contact page embedded Google Map (hidden if address is empty)
+  // Contact page embedded Google Map using coordinates (hidden if lat/lng missing)
   const mapWrap = document.querySelector("[data-config-map-wrap]");
   const mapIframe = document.querySelector("[data-config-map-iframe]");
+  const mapOpenLink = document.querySelector("[data-config-map-link]");
   if (mapWrap && mapIframe) {
-    const address = typeof contact.address === "string" ? contact.address.trim() : "";
-    if (address) {
+    const lat = Number(contact.mapLat);
+    const lng = Number(contact.mapLng);
+    if (Number.isFinite(lat) && Number.isFinite(lng) && lat !== 0 && lng !== 0) {
       mapIframe.setAttribute(
         "src",
-        `https://maps.google.com/maps?q=${encodeURIComponent(address)}&output=embed`
+        `https://maps.google.com/maps?q=${lat},${lng}&z=16&output=embed`
       );
+      if (mapOpenLink) {
+        mapOpenLink.setAttribute(
+          "href",
+          `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`
+        );
+      }
       mapWrap.hidden = false;
     } else {
       mapWrap.hidden = true;
@@ -167,8 +175,6 @@ function initHeroSlider() {
   const dots = Array.from(slider.querySelectorAll(".slider-dot"));
   const prevBtn = slider.querySelector(".slider-prev");
   const nextBtn = slider.querySelector(".slider-next");
-  const pauseBtn = slider.querySelector(".slider-pause-btn");
-  const pauseLabel = slider.querySelector("[data-pause-label]");
 
   if (slides.length === 0) return;
 
@@ -199,7 +205,6 @@ function initHeroSlider() {
 
   let currentIndex = 0;
   let timerId = null;
-  let isUserPaused = reducedMotion;
   let isHoverOrFocusPaused = false;
 
   const showSlide = (nextIndex) => {
@@ -225,17 +230,10 @@ function initHeroSlider() {
 
   const startTimer = () => {
     stopTimer();
-    if (isUserPaused || isHoverOrFocusPaused || reducedMotion) return;
+    if (isHoverOrFocusPaused || reducedMotion) return;
     timerId = window.setInterval(() => {
       showSlide(currentIndex + 1);
     }, intervalMs);
-  };
-
-  const updatePauseButton = () => {
-    if (!pauseBtn || !pauseLabel) return;
-    pauseBtn.setAttribute("aria-pressed", String(isUserPaused));
-    pauseBtn.setAttribute("aria-label", isUserPaused ? "Play slideshow" : "Pause slideshow");
-    pauseLabel.textContent = isUserPaused ? "Play" : "Pause";
   };
 
   if (prevBtn) {
@@ -259,16 +257,7 @@ function initHeroSlider() {
     });
   });
 
-  if (pauseBtn) {
-    pauseBtn.addEventListener("click", () => {
-      isUserPaused = !isUserPaused;
-      updatePauseButton();
-      if (isUserPaused) stopTimer();
-      else startTimer();
-    });
-  }
-
-  // Pause on hover and keyboard focus
+  // Pause only while mouse is over the slider or a control has keyboard focus
   slider.addEventListener("mouseenter", () => {
     isHoverOrFocusPaused = true;
     stopTimer();
@@ -331,7 +320,6 @@ function initHeroSlider() {
   );
 
   showSlide(0);
-  updatePauseButton();
   startTimer();
 }
 

@@ -15,7 +15,8 @@ window.SITE_CONFIG = {
     email: "info@vijaystoneexports.com",
     location: "Kota, Rajasthan, India",
     address: "G1-133, RIICO Industrial Area, Ranpur, Rajasthan 325003, India",
-    mapUrl: ""
+    mapLat: 25.062001,
+    mapLng: 75.845271
   },
 
   // 2. COMPANY DETAILS (rows left "" stay hidden)
@@ -27,11 +28,11 @@ window.SITE_CONFIG = {
 
   // 3. CALIBRATED SLAB SPECS (rows left "" stay hidden)
   calibratedSpecs: {
-    minimumOrder: "1 container",
-    thickness: "",            // Example: "22 mm"
-    tolerance: "",            // Example: "±1.5 mm"
-    dimensionalTolerance: "", // Example: "±2 mm"
-    loadingPerContainer: ""   // Example: "Approx. XXX m² per 20ft container"
+    thickness: "18 mm, 20 mm and 22 mm (other thicknesses as required)",
+    tolerance: "",            // Example: "±1.5 mm" — hidden until filled
+    dimensionalTolerance: "", // Example: "±2 mm" — hidden until filled
+    loadingPerContainer: "",  // Example: "Approx. XXX m² per 20ft container"
+    minimumOrder: "1 container"
   },
 
   // 4. HOME HERO SLIDER SETTINGS
