@@ -333,16 +333,25 @@ h3 {
 .top-bar-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
+  justify-content: center;
   min-height: 48px;
   padding: 0.25rem 0;
 }
 
 .top-bar-contacts {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 1rem;
+  justify-content: space-evenly;
+  width: 100%;
+  gap: 0.25rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .top-bar-contacts {
+    justify-content: flex-start;
+    gap: 0.25rem 2rem;
+  }
 }
 
 .top-bar-link {
