@@ -37,11 +37,11 @@ window.SITE_CONFIG = {
 
   // 4. HOME HERO SLIDER SETTINGS
   slider: {
-    slideIntervalMs: 5000,
+    slideIntervalMs: 4000,
     heroFallbackTint: {
       kandlaGrey: "#8A8178",
-      rajGreen: "#9C8F73",
       autumnBrown: "#A8703F",
+      rajGreen: "#9C8F73",
       buff: "#A87D70"
     }
   },

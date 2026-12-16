@@ -211,7 +211,7 @@ function initHeroSlider() {
     }
   });
 
-  const intervalMs = Number(getConfigValue("slider.slideIntervalMs")) || 5000;
+  const intervalMs = Number(getConfigValue("slider.slideIntervalMs")) || 4000;
 
   let currentIndex = 0;
   let timerId = null;
