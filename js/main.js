@@ -146,7 +146,7 @@ function applySiteConfig() {
     if (Number.isFinite(lat) && Number.isFinite(lng) && lat !== 0 && lng !== 0) {
       mapIframe.setAttribute(
         "src",
-        `https://maps.google.com/maps?q=${lat},${lng}&z=16&output=embed`
+        `https://maps.google.com/maps?q=${lat},${lng}&z=17&t=k&output=embed`
       );
       if (mapOpenLink) {
         mapOpenLink.setAttribute(
@@ -186,26 +186,35 @@ function initHeroSlider() {
       slide.style.setProperty("--slide-tint", tints[tintKey]);
     }
 
-    // Hide missing hero <img> cleanly so CSS stone-texture + tint fallback shows
     const img = slide.querySelector(".hero-slide-img");
+    const bgLayer = slide.querySelector(".hero-slide-bg");
+
     if (img) {
-      const hideImg = () => {
-        img.style.display = "none";
+      const applyLoadedBg = () => {
+        if (bgLayer && img.naturalWidth > 0) {
+          bgLayer.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+          slide.classList.add("has-photo");
+        }
       };
-      if (img.complete && img.naturalWidth === 0) {
-        hideImg();
+      const hideMissingImg = () => {
+        img.style.display = "none";
+        slide.classList.remove("has-photo");
+      };
+
+      if (img.complete) {
+        if (img.naturalWidth === 0) hideMissingImg();
+        else applyLoadedBg();
       } else {
-        img.addEventListener("error", hideImg, { once: true });
+        img.addEventListener("load", applyLoadedBg, { once: true });
+        img.addEventListener("error", hideMissingImg, { once: true });
       }
     }
   });
 
-  const intervalMs = Number(getConfigValue("slider.slideIntervalMs")) || 2000;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const intervalMs = Number(getConfigValue("slider.slideIntervalMs")) || 5000;
 
   let currentIndex = 0;
   let timerId = null;
-  let isHoverOrFocusPaused = false;
 
   const showSlide = (nextIndex) => {
     currentIndex = (nextIndex + slides.length) % slides.length;
@@ -230,7 +239,7 @@ function initHeroSlider() {
 
   const startTimer = () => {
     stopTimer();
-    if (isHoverOrFocusPaused || reducedMotion) return;
+    if (document.hidden) return;
     timerId = window.setInterval(() => {
       showSlide(currentIndex + 1);
     }, intervalMs);
@@ -257,25 +266,11 @@ function initHeroSlider() {
     });
   });
 
-  // Pause only while mouse is over the slider or a control has keyboard focus
-  slider.addEventListener("mouseenter", () => {
-    isHoverOrFocusPaused = true;
-    stopTimer();
-  });
-
-  slider.addEventListener("mouseleave", () => {
-    isHoverOrFocusPaused = false;
-    startTimer();
-  });
-
-  slider.addEventListener("focusin", () => {
-    isHoverOrFocusPaused = true;
-    stopTimer();
-  });
-
-  slider.addEventListener("focusout", (event) => {
-    if (!slider.contains(event.relatedTarget)) {
-      isHoverOrFocusPaused = false;
+  // Pause only when browser tab is hidden, resume when visible
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopTimer();
+    } else {
       startTimer();
     }
   });
